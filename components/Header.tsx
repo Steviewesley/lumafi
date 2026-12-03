@@ -9,7 +9,10 @@ export default function Header() {
       <div className="text-sm text-gray-400">
         LitVM LiteForge · Chain ID 4441
       </div>
-      <div className="flex items-center gap-4"><SocialConnect /><WalletButton /></div>
+      <div className="flex items-center gap-4 min-w-[420px] justify-end">
+        <SocialConnect />
+        <WalletButton />
+      </div>
     </header>
   )
 }
