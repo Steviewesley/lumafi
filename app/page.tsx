@@ -92,6 +92,30 @@ export default function Home() {
         </div>
       </div>
 
+      
+      {/* How it works */}
+      <div>
+        <h2 className="text-lg font-medium text-white mb-4">How LumaFi works</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <p className="text-cyan-400 text-sm font-medium">1. Connect</p>
+            <p className="text-sm text-gray-400 mt-2">Connect your wallet to LitVM LiteForge. Your address and zkLTC balance appear on the dashboard.</p>
+          </div>
+          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <p className="text-cyan-400 text-sm font-medium">2. Explore</p>
+            <p className="text-sm text-gray-400 mt-2">Browse live tokens from LitVMSwap. See contract addresses, decimals, and ask the AI to explain any token.</p>
+          </div>
+          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <p className="text-cyan-400 text-sm font-medium">3. Quote</p>
+            <p className="text-sm text-gray-400 mt-2">Enter an amount and get a live quote. Review estimated output, minimum received, and fees before signing.</p>
+          </div>
+          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <p className="text-cyan-400 text-sm font-medium">4. Understand</p>
+            <p className="text-sm text-gray-400 mt-2">Ask the AI Assistant about the quote, tokens, or transaction details. Explanations use the data LumaFi already has.</p>
+          </div>
+        </div>
+      </div>
+
       {/* Quick Actions */}
       <div>
         <h2 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Quick Actions</h2>
