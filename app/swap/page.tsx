@@ -266,7 +266,7 @@ export default function SwapPage() {
 
   if (!mounted) return <div className="text-cyan-400 p-6">Loading...</div>
   return (
-    <div className="space-y-6 max-w-xl mx-auto px-4">
+    <div className="space-y-3 max-w-xl mx-auto px-4">
       <div>
         <h2 className="text-3xl font-semibold">Swap</h2>
         <p className="text-gray-400 mt-1">Live quote and swap on LitVM</p>
@@ -283,7 +283,7 @@ export default function SwapPage() {
         </div>
       )}
 
-      <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-4">
+      <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-3">
         {tokensLoading ? (
           <div className="text-cyan-400 text-sm text-white">Loading tokens...</div>
         ) : (
@@ -298,6 +298,11 @@ export default function SwapPage() {
             />
             <div className="flex justify-center">
               <button type="button" onClick={switchTokens} className="w-10 h-10 rounded-full bg-[#0A0E1A] border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center text-cyan-400">↕</button>
+          {swapTxHash && (
+            <p className="text-center mt-2">
+              <a href={`https://explorer.testnet.liteforge.zeeve.net/tx/${swapTxHash}`} target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline text-sm">View on Explorer</a>
+            </p>
+          )}
 
             </div>
             <TokenSelect
@@ -363,7 +368,7 @@ export default function SwapPage() {
       )}
 
       {swapData && (
-        <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-4">
+        <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-3">
           <h3 className="text-lg font-medium text-cyan-400">Ready to Confirm</h3>
           <div className="text-sm space-y-1">
             <p><span className="text-gray-400">Minimum received:</span> <span className="text-cyan-400">{swapData.estimate?.minAmountOut ?? '--'} {toToken?.symbol}</span></p>
