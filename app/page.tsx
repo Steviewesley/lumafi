@@ -42,9 +42,7 @@ export default function Home() {
             Understand tokens, swaps, and blockchain transactions with verified on-chain data and clear AI explanations.
           </p>
           {/* Testnet notice */}
-      <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 text-sm text-yellow-200">
-        LumaFi is experimental and runs on LitVM LiteForge testnet. zkLTC here has no real value. Review every transaction in your wallet before signing.
-      </div>
+      
           <div className="flex gap-3 mt-6">
             <Link href="/swap" className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-medium rounded-lg text-sm transition">
               Swap
@@ -121,29 +119,6 @@ export default function Home() {
       </div>
 
       
-      {/* FAQ */}
-      <div>
-        <h2 className="text-lg font-medium text-white mb-4">FAQ</h2>
-        <div className="space-y-3">
-          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-            <p className="text-sm font-medium text-white">What is LumaFi?</p>
-            <p className="text-sm text-gray-400 mt-2">LumaFi is an AI-powered DeFi companion for LitVM. It helps you explore tokens, understand swap quotes, and get clear explanations of blockchain data before you sign anything.</p>
-          </div>
-          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-            <p className="text-sm font-medium text-white">Does LumaFi execute swaps for me?</p>
-            <p className="text-sm text-gray-400 mt-2">No. LumaFi prepares the transaction and explains it. You review and sign in your own wallet. LumaFi never holds your keys.</p>
-          </div>
-          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-            <p className="text-sm font-medium text-white">Is this mainnet?</p>
-            <p className="text-sm text-gray-400 mt-2">No. LumaFi currently runs on LitVM LiteForge testnet (Chain ID 4441). Use test zkLTC only. Do not send real funds.</p>
-          </div>
-          <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-            <p className="text-sm font-medium text-white">Where does the AI get its information?</p>
-            <p className="text-sm text-gray-400 mt-2">From the live LitVMSwap token list, quote responses, and the transaction data LumaFi already has. It does not invent prices, liquidity, or balances.</p>
-          </div>
-        </div>
-      </div>
-
       {/* Quick Actions */}
       <div>
         <h2 className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Quick Actions</h2>
