@@ -66,8 +66,7 @@ export default function TokensPage() {
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 space-y-4">
+    <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-bold text-white">Token Intelligence</h1>
           <input
@@ -122,21 +121,7 @@ export default function TokensPage() {
         )}
       </div>
 
-      <div className="hidden lg:block">
-        <div className="sticky top-6 bg-[#0F1629] border border-cyan-500/20 rounded-2xl p-6 h-fit">
-          <p className="text-xs text-cyan-400 uppercase tracking-wider">LitVM Network</p>
-          <h3 className="text-lg font-semibold text-white mt-1">LiteForge Testnet</h3>
-          <div className="mt-4 space-y-3 text-sm text-gray-400">
-            <div className="flex justify-between"><span>Chain ID</span><span className="text-white">4441</span></div>
-            <div className="flex justify-between"><span>Native</span><span className="text-white">zkLTC</span></div>
-            <div className="flex justify-between"><span>Type</span><span className="text-white">Arbitrum Orbit</span></div>
-          </div>
-          <div className="mt-6 h-32 rounded-xl bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/10 flex items-center justify-center">
-            <div className="w-16 h-16 rounded-full border-2 border-cyan-400/40 border-t-cyan-400 animate-spin" />
-          </div>
-          <p className="text-xs text-gray-600 mt-4 text-center">Live token list from LitVMSwap</p>
-        </div>
-      </div>
+      
     </div>
   )
 }
