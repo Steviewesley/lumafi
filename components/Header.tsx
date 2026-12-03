@@ -1,6 +1,7 @@
 'use client'
 
 import WalletButton from './WalletButton'
+import SocialConnect from './SocialConnect'
 
 export default function Header() {
   return (
@@ -8,7 +9,7 @@ export default function Header() {
       <div className="text-sm text-gray-400">
         LitVM LiteForge · Chain ID 4441
       </div>
-      <WalletButton />
+      <div className="flex items-center gap-4"><SocialConnect /><WalletButton /></div>
     </header>
   )
 }
