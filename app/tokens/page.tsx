@@ -15,7 +15,6 @@ type Token = {
 }
 
 const EXPLORER = 'https://explorer.testnet.liteforge.zeeve.net'
-const NATIVE_PLACEHOLDER = '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE'
 
 export default function TokensPage() {
   const { address, isConnected } = useAccount()
@@ -67,61 +66,58 @@ export default function TokensPage() {
 
   return (
     <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-white">Token Intelligence</h1>
-          <input
-            type="text"
-            placeholder="Search tokens..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="bg-[#0F1629] border border-cyan-500/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400"
-          />
-        </div>
-
-        {loading ? (
-          <p className="text-cyan-400 text-sm">Loading tokens...</p>
-        ) : filtered.length === 0 ? (
-          <p className="text-gray-500 text-sm">No tokens found.</p>
-        ) : (
-          filtered.map((token) => (
-            <div key={token.address} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {token.logoURI ? (
-                    <img src={token.logoURI} alt="" className="w-8 h-8 rounded-full" />
-                  ) : (
-                    <div className="w-8 h-8 rounded-full bg-cyan-500/20" />
-                  )}
-                  <div>
-                    <p className="font-medium text-white">{token.name}</p>
-                    <p className="text-xs text-cyan-400">{token.symbol} {token.isNative ? 'Native' : 'ERC-20'}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => askAI(token)}
-                  className="px-3 py-1 text-xs border border-cyan-500/40 text-cyan-400 rounded-lg hover:bg-cyan-500/10"
-                >
-                  Ask AI
-                </button>
-              </div>
-              <p className="text-xs text-gray-500 mt-3">Decimals: {token.decimals}</p>
-              <p className="text-xs text-gray-400 mt-1 font-mono">
-                {token.isNative ? 'Native zkLTC (no contract address)' : token.address.slice(0, 10) + '...' + token.address.slice(-6)}
-                {!token.isNative && (
-                  <>
-                    <button onClick={() => copyAddress(token.address)} className="ml-2 text-cyan-400">Copy</button>
-                    <a href={`${EXPLORER}/address/${token.address}`} target="_blank" rel="noopener noreferrer" className="ml-2 text-cyan-400">Explorer</a>
-                  </>
-                )}
-              </p>
-              {copied === token.address && <p className="text-xs text-green-400 mt-1">Copied</p>}
-              <p className="text-xs text-gray-500 mt-2">Price: Unavailable · Liquidity: Unavailable · Volume: Unavailable</p>
-            </div>
-          ))
-        )}
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-white">Token Intelligence</h1>
+        <input
+          type="text"
+          placeholder="Search tokens..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="bg-[#0F1629] border border-cyan-500/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-cyan-400"
+        />
       </div>
 
-      
+      {loading ? (
+        <p className="text-cyan-400 text-sm">Loading tokens...</p>
+      ) : filtered.length === 0 ? (
+        <p className="text-gray-500 text-sm">No tokens found.</p>
+      ) : (
+        filtered.map((token) => (
+          <div key={token.address} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {token.logoURI ? (
+                  <img src={token.logoURI} alt="" className="w-8 h-8 rounded-full" />
+                ) : (
+                  <div className="w-8 h-8 rounded-full bg-cyan-500/20" />
+                )}
+                <div>
+                  <p className="font-medium text-white">{token.name}</p>
+                  <p className="text-xs text-cyan-400">{token.symbol} {token.isNative ? 'Native' : 'ERC-20'}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => askAI(token)}
+                className="px-3 py-1 text-xs border border-cyan-500/40 text-cyan-400 rounded-lg hover:bg-cyan-500/10"
+              >
+                Ask AI
+              </button>
+            </div>
+            <p className="text-xs text-gray-500 mt-3">Decimals: {token.decimals}</p>
+            <p className="text-xs text-gray-400 mt-1 font-mono">
+              {token.isNative ? 'Native zkLTC (no contract address)' : token.address.slice(0, 10) + '...' + token.address.slice(-6)}
+              {!token.isNative && (
+                <>
+                  <button onClick={() => copyAddress(token.address)} className="ml-2 text-cyan-400">Copy</button>
+                  <a href={`${EXPLORER}/address/${token.address}`} target="_blank" rel="noopener noreferrer" className="ml-2 text-cyan-400">Explorer</a>
+                </>
+              )}
+            </p>
+            {copied === token.address && <p className="text-xs text-green-400 mt-1">Copied</p>}
+            <p className="text-xs text-gray-500 mt-2">Price: Unavailable · Liquidity: Unavailable · Volume: Unavailable</p>
+          </div>
+        ))
+      )}
     </div>
   )
 }
