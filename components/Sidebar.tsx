@@ -1,0 +1,41 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+const nav = [
+  { name: 'Overview', href: '/' },
+  { name: 'Tokens', href: '/tokens' },
+  { name: 'Liquidity', href: '/liquidity' },
+  { name: 'Swap', href: '/swap' },
+  { name: 'AI Assistant', href: '/assistant' },
+  { name: 'Activity', href: '/activity' },
+]
+
+export default function Sidebar() {
+  const pathname = usePathname()
+
+  return (
+    <aside className="w-64 bg-[#0F1629] border-r border-cyan-500/20 p-6 hidden md:block">
+      <div className="mb-10">
+        <h1 className="text-2xl font-bold text-cyan-400">LumaFi</h1>
+        <p className="text-xs text-gray-400">LitVM DeFi Companion</p>
+      </div>
+      <nav className="space-y-2">
+        {nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={`block px-4 py-3 rounded-lg transition ${
+              pathname === item.href
+                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                : 'text-gray-300 hover:bg-white/5'
+            }`}
+          >
+            {item.name}
+          </Link>
+        ))}
+      </nav>
+    </aside>
+  )
+}
