@@ -10,6 +10,7 @@ const nav = [
   { name: 'Swap', href: '/swap' },
   { name: 'AI Assistant', href: '/assistant' },
   { name: 'Activity', href: '/activity' },
+  { name: 'About', href: '/about' },
 ]
 
 export default function Sidebar() {

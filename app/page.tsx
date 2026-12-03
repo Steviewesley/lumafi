@@ -45,7 +45,6 @@ export default function Home() {
       <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 text-sm text-yellow-200">
         LumaFi is experimental and runs on LitVM LiteForge testnet. zkLTC here has no real value. Review every transaction in your wallet before signing.
       </div>
-          </p>
           <div className="flex gap-3 mt-6">
             <Link href="/swap" className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-medium rounded-lg text-sm transition">
               Swap
