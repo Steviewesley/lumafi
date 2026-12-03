@@ -42,6 +42,10 @@ export default function LiquidityPage() {
 
       
 
+      <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-4 text-sm text-gray-300">
+        Pool reserves and volume are not yet available from the API. Showing tokens that can be quoted via LitVMSwap.
+      </div>
+
       {loading ? (
         <div className="text-cyan-400">Loading...</div>
       ) : (
