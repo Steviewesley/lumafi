@@ -52,13 +52,7 @@ export default function ActivityPage() {
                   <p className="text-xs text-gray-500 mt-1">{new Date(r.timestamp).toLocaleString()}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`text-xs px-2 py-1 rounded ${
-                    r.status === 'success' ? 'bg-green-500/20 text-green-400' :
-                    r.status === 'failed' ? 'bg-red-500/20 text-red-400' :
-                    'bg-yellow-500/20 text-yellow-400'
-                  }`}>
-                    {r.status}
-                  </span>
+                  
                   
                 </div>
               </div>
