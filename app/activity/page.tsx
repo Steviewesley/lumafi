@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react'
 
 type Activity = {
   hash: string
-  fromSymbol: string
-  toSymbol: string
-  amount: string
-  timestamp: number
+  fromSymbol?: string
+  toSymbol?: string
+  amount?: string
+  timestamp?: number
 }
 
 export default function ActivityPage() {
@@ -20,10 +20,14 @@ export default function ActivityPage() {
     if (!address) return
     setLoading(true)
     try {
-      const raw = localStorage.getItem(`lumafi_activity_${address.toLowerCase()}`)
+      // Try the key used by the current swap page
+      const raw = localStorage.getItem(`lumafi_swaps_${address.toLowerCase()}`)
+        || localStorage.getItem(`lumafi_activity_${address.toLowerCase()}`)
       const list = raw ? JSON.parse(raw) : []
-      setActivities(list.sort((a: Activity, b: Activity) => b.timestamp - a.timestamp))
-    } catch {}
+      setActivities(Array.isArray(list) ? list : [])
+    } catch {
+      setActivities([])
+    }
     setLoading(false)
   }
 
@@ -51,18 +55,24 @@ export default function ActivityPage() {
         <p className="text-gray-500 text-sm">No transactions yet.</p>
       ) : (
         <div className="space-y-3">
-          {activities.map((a) => (
-            <div key={a.hash} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-              <p className="text-white font-medium">{a.amount} {a.fromSymbol} → {a.toSymbol}</p>
-              <p className="text-xs text-gray-500 mt-1">{new Date(a.timestamp).toLocaleString()}</p>
-              <a
-                href={`https://explorer.testnet.liteforge.zeeve.net/tx/${a.hash}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-cyan-400 underline mt-2 inline-block"
-              >
-                View on Explorer
-              </a>
+          {activities.map((a, i) => (
+            <div key={a.hash || i} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+              <p className="text-white font-medium">
+                {a.amount || '—'} {a.fromSymbol || ''} → {a.toSymbol || ''}
+              </p>
+              {a.timestamp && (
+                <p className="text-xs text-gray-500 mt-1">{new Date(a.timestamp).toLocaleString()}</p>
+              )}
+              {a.hash && (
+                <a
+                  href={`https://explorer.testnet.liteforge.zeeve.net/tx/${a.hash}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-cyan-400 underline mt-2 inline-block"
+                >
+                  View on Explorer
+                </a>
+              )}
             </div>
           ))}
         </div>
