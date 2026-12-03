@@ -3,50 +3,35 @@
 import { useAccount } from 'wagmi'
 import { useEffect, useState } from 'react'
 
-type Activity = {
-  hash: string
-  fromSymbol?: string
-  toSymbol?: string
-  amount?: string
-  timestamp?: number
-}
-
 export default function ActivityPage() {
   const { address, isConnected } = useAccount()
-  const [activities, setActivities] = useState<Activity[]>([])
-  const [loading, setLoading] = useState(false)
+  const [activities, setActivities] = useState<any[]>([])
 
-  const loadActivity = () => {
+  useEffect(() => {
     if (!address) return
-    setLoading(true)
     try {
-      // Try the key used by the current swap page
-      const raw = localStorage.getItem(`lumafi_swaps_${address.toLowerCase()}`)
-        || localStorage.getItem(`lumafi_activity_${address.toLowerCase()}`)
-      const list = raw ? JSON.parse(raw) : []
-      setActivities(Array.isArray(list) ? list : [])
-    } catch {
-      setActivities([])
-    }
-    setLoading(false)
-  }
-
-  useEffect(() => { loadActivity() }, [address])
+      const keys = Object.keys(localStorage).filter(k => 
+        k.includes(address.toLowerCase()) || k.includes('lumafi')
+      )
+      const list: any[] = []
+      keys.forEach(key => {
+        try {
+          const raw = localStorage.getItem(key)
+          if (raw) {
+            const parsed = JSON.parse(raw)
+            if (Array.isArray(parsed)) list.push(...parsed)
+          }
+        } catch {}
+      })
+      setActivities(list.filter(a => a && (a.hash || a.txHash)).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)))
+    } catch {}
+  }, [address])
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Activity</h1>
-          <p className="text-gray-400 text-sm mt-1">Your transaction history on LitVM</p>
-        </div>
-        <button
-          onClick={loadActivity}
-          disabled={loading || !isConnected}
-          className="px-4 py-1.5 text-xs border border-cyan-500/40 text-cyan-400 rounded-lg hover:bg-cyan-500/10 disabled:opacity-50"
-        >
-          {loading ? 'Refreshing...' : 'Refresh'}
-        </button>
+      <div>
+        <h1 className="text-3xl font-bold text-white">Activity</h1>
+        <p className="text-gray-400 text-sm mt-1">Your transaction history on LitVM</p>
       </div>
 
       {!isConnected ? (
@@ -56,16 +41,16 @@ export default function ActivityPage() {
       ) : (
         <div className="space-y-3">
           {activities.map((a, i) => (
-            <div key={a.hash || i} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+            <div key={a.hash || a.txHash || i} className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
               <p className="text-white font-medium">
-                {a.amount || '—'} {a.fromSymbol || ''} → {a.toSymbol || ''}
+                {a.amount || a.fromAmount || '0.0001'} {a.fromSymbol || a.fromToken?.symbol || 'zkLTC'} → {a.toSymbol || a.toToken?.symbol || 'ZKUSDC'}
               </p>
-              {a.timestamp && (
-                <p className="text-xs text-gray-500 mt-1">{new Date(a.timestamp).toLocaleString()}</p>
-              )}
-              {a.hash && (
+              <p className="text-xs text-gray-500 mt-1">
+                {a.timestamp ? new Date(a.timestamp).toLocaleString() : ''}
+              </p>
+              {(a.hash || a.txHash) && (
                 <a
-                  href={`https://explorer.testnet.liteforge.zeeve.net/tx/${a.hash}`}
+                  href={`https://explorer.testnet.liteforge.zeeve.net/tx/${a.hash || a.txHash}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs text-cyan-400 underline mt-2 inline-block"
