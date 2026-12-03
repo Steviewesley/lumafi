@@ -87,6 +87,11 @@ export default function SwapPage() {
   const { sendTransaction, data: swapTxHash, isPending: isSwapPending, error: swapError } = useSendTransaction()
   const { isLoading: isSwapConfirming, isSuccess: isSwapSuccess, isError: isSwapError } = useWaitForTransactionReceipt({ hash: swapTxHash })
   useEffect(() => {
+    if (swapTxHash && fromToken && toToken) {
+      saveSwap(swapTxHash, fromToken.symbol || '', toToken.symbol || '', amount)
+    }
+  }, [swapTxHash])
+  useEffect(() => {
     if (swapTxHash && address && fromToken && toToken) {
       saveActivity({
         hash: swapTxHash,
