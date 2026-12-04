@@ -33,7 +33,7 @@ body {
 .animate-marquee { animation: marquee 30s linear infinite; }
 
 .main-bg {
-  background: linear-gradient(160deg, #0a3d5c 0%, #067a8a 40%, #05b8d4 70%, #7ee0e0 100%);
+  background: radial-gradient(circle at 30% 40%, #7ee0e0 0%, #05b8d4 35%, #067a8a 70%, #0a3d5c 100%);
   background-attachment: fixed;
   min-height: 100vh;
 }
