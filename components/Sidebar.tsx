@@ -2,19 +2,20 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useLanguage } from '@/lib/language'
 
 const nav = [
-  { name: 'Overview', href: '/' },
-  { name: 'Tokens', href: '/tokens' },
-  { name: 'Liquidity', href: '/liquidity' },
-  { name: 'Swap', href: '/swap' },
-  { name: 'AI Assistant', href: '/assistant' },
-  { name: 'Activity', href: '/activity' },
-  { name: 'About', href: '/about' },
+  { key: 'overview' as const, href: '/' },
+  { key: 'tokens' as const, href: '/tokens' },
+  { key: 'liquidity' as const, href: '/liquidity' },
+  { key: 'swap' as const, href: '/swap' },
+  { key: 'assistant' as const, href: '/assistant' },
+  { key: 'activity' as const, href: '/activity' },
 ]
 
 export default function Sidebar() {
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   return (
     <aside className="w-64 bg-[#0F1629] border-r border-cyan-500/20 p-6 hidden md:block">
@@ -33,7 +34,7 @@ export default function Sidebar() {
                 : 'text-gray-300 hover:bg-white/5'
             }`}
           >
-            {item.name}
+            {t[item.key]}
           </Link>
         ))}
       </nav>
