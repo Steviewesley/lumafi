@@ -7,6 +7,7 @@ import { litvm } from '@/lib/litvm'
 import { saveActivity, updateActivityStatus } from '@/lib/activity'
 import TokenSelect, { type Token } from '@/components/TokenSelect'
 import { erc20Abi, parseUnits } from 'viem'
+import { useLanguage } from '@/lib/language'
 
 
 const TRUSTED_ROUTER = '0xF664B56933f3cF0d7d69982b5A8eC9101b80059D'
@@ -40,6 +41,7 @@ type SwapResponse = {
 }
 
 export default function SwapPage() {
+  const { t } = useLanguage()
   const { address, isConnected, chainId, connector } = useAccount()
   const router = useRouter()
   const [tokens, setTokens] = useState<Token[]>([])
@@ -268,24 +270,24 @@ export default function SwapPage() {
   return (
     <div className="space-y-3 max-w-xl mx-auto px-4">
       <div>
-        <h2 className="text-3xl font-semibold">Swap</h2>
-        <p className="text-gray-400 mt-1">Live quote and swap on LitVM</p>
+        <h2 className="text-3xl font-semibold">{t.swapTitle}</h2>
+        <p className="text-gray-400 mt-1">{t.swapSubtitle}</p>
       </div>
 
       {!isConnected && (
         <div className="text-yellow-400 text-sm bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
-          Connect your wallet to swap.
+          {t.connectWallet}
         </div>
       )}
       {isConnected && !isOnLitvm && (
         <div className="text-yellow-400 text-sm bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-3">
-          Switch to LitVM (Chain ID 4441).
+          {t.switchNetwork}
         </div>
       )}
 
       <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-3">
         {tokensLoading ? (
-          <div className="text-cyan-400 text-sm text-white">Loading tokens...</div>
+          <div className="text-cyan-400 text-sm text-white">{t.loadingTokens}</div>
         ) : (
           <>
             <TokenSelect
@@ -293,14 +295,14 @@ export default function SwapPage() {
               selected={fromToken}
               onSelect={(t) => { setFromToken(t); setQuote(null); setSwapData(null) }}
               excludeAddress={toToken?.address}
-              label="From"
+              label={t.youPay.replace(":", "")}
               balance={balanceDisplay}
             />
             <div className="flex justify-center">
               <button type="button" onClick={switchTokens} className="w-10 h-10 rounded-full bg-[#0A0E1A] border border-cyan-500/30 hover:border-cyan-400 flex items-center justify-center text-cyan-400">↕</button>
           {swapTxHash && (
             <p className="text-center mt-2">
-              <a href={`https://explorer.testnet.liteforge.zeeve.net/tx/${swapTxHash}`} target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline text-sm">View on Explorer</a>
+              <a href={`https://explorer.testnet.liteforge.zeeve.net/tx/${swapTxHash}`} target="_blank" rel="noopener noreferrer" className="text-cyan-400 underline text-sm">{t.viewExplorer}</a>
             </p>
           )}
 
@@ -310,10 +312,10 @@ export default function SwapPage() {
               selected={toToken}
               onSelect={(t) => { setToToken(t); setQuote(null); setSwapData(null) }}
               excludeAddress={fromToken?.address}
-              label="To"
+              label={t.youReceive.replace(":", "")}
             />
             <div>
-              <label className="text-xs text-gray-400">Amount</label>
+              <label className="text-xs text-gray-400">{t.youPay.replace(":", "")}</label>
               <input
                 value={amount}
                 onChange={(e) => { setAmount(e.target.value); setQuote(null); setSwapData(null) }}
@@ -322,7 +324,7 @@ export default function SwapPage() {
               />
             </div>
             <button onClick={getQuote} disabled={isBusy || !fromToken || !toToken} className="w-full py-3 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-black font-medium rounded-lg">
-              {loading ? 'Loading...' : 'Get Quote'}
+              {loading ? t.loadingTokens : t.getQuote}
             </button>
           </>
         )}
@@ -335,10 +337,10 @@ export default function SwapPage() {
 
       {quote && (
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-3">
-          <h3 className="text-lg font-medium text-cyan-400">Quote Result</h3>
+          <h3 className="text-lg font-medium text-cyan-400">{t.quoteResult}</h3>
           <div className="text-sm space-y-1">
-            <p><span className="text-gray-400">You pay: {amount} {fromToken?.symbol} {amount} {fromToken?.symbol || ""} {amount} {fromToken?.symbol || ""}</span> {quote.fromAmount} {quote.fromToken.symbol}</p>
-            <p><span className="text-gray-400">You receive:</span> <span className="text-cyan-400">{quote.toAmount} {quote.toToken.symbol}</span></p>
+            <p><span className="text-gray-400">{t.youPay} {amount} {fromToken?.symbol} {amount} {fromToken?.symbol || ""} {amount} {fromToken?.symbol || ""}</span> {quote.fromAmount} {quote.fromToken.symbol}</p>
+            <p><span className="text-gray-400">{t.youReceive}</span> <span className="text-cyan-400">{quote.toAmount} {quote.toToken.symbol}</span></p>
           </div>
           
           <button
@@ -358,39 +360,39 @@ export default function SwapPage() {
             }}
             className="w-full mt-2 py-2 text-sm border border-cyan-500/40 text-cyan-400 rounded-lg hover:bg-cyan-500/10"
           >
-            Ask LumaFi AI about this quote
+            {t.askAI}
           </button>
 
           <button onClick={buildSwap} disabled={isBusy || !isConnected} className="w-full mt-4 py-3 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium rounded-lg">
-            Build Swap Transaction
+            {t.buildSwap}
           </button>
         </div>
       )}
 
       {swapData && (
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6 space-y-3">
-          <h3 className="text-lg font-medium text-cyan-400">Ready to Confirm</h3>
+          <h3 className="text-lg font-medium text-cyan-400">{t.readyConfirm}</h3>
           <div className="text-sm space-y-1">
-            <p><span className="text-gray-400">Minimum received:</span> <span className="text-cyan-400">{swapData.estimate?.minAmountOut ?? '--'} {toToken?.symbol}</span></p>
+            <p><span className="text-gray-400">{t.minReceived}</span> <span className="text-cyan-400">{swapData.estimate?.minAmountOut ?? '--'} {toToken?.symbol}</span></p>
             <p className="text-xs text-gray-500">Destination: {swapData.transaction.to.slice(0, 8)}...{swapData.transaction.to.slice(-6)}</p>
           </div>
 
           {needsApproval && !isApprovalSuccess && (
             <button onClick={handleApprove} disabled={isBusy} className="w-full py-3 bg-yellow-600 hover:bg-yellow-500 disabled:opacity-50 text-white font-medium rounded-lg">
-              {isApproving || isApprovalConfirming ? 'Approving...' : `Approve ${fromToken?.symbol}`}
+              {isApproving || isApprovalConfirming ? 'Approving...' : `${t.approve} ${fromToken?.symbol}`}
             </button>)}
 
           {(!needsApproval || isApprovalSuccess) && (
             <button onClick={handleConfirmSwap} disabled={isBusy} className="w-full py-3 bg-green-600 hover:bg-green-500 disabled:opacity-50 text-white font-medium rounded-lg">
-              {isSwapPending || isSwapConfirming ? 'Confirming Swap...' : 'Confirm Swap'}
+              {isSwapPending || isSwapConfirming ? t.confirming : t.confirmSwap}
             </button>
           )}
 
           {isSwapSuccess && swapTxHash && (
             <p className="text-sm text-green-400 text-center">
-              Swap successful!{' '}
+              {t.swapSuccess}{' '}
               <a href={`${EXPLORER}/tx/${swapTxHash}`} target="_blank" rel="noopener noreferrer" className="underline">
-                View on explorer
+                {t.viewExplorer}
               </a>
             </p>
           )}
