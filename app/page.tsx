@@ -50,16 +50,16 @@ export default function Home() {
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white drop-shadow-lg">
             {t.heroTitle}
           </h1>
-          <p className="text-cyan-200 text-base mt-3 font-medium">{t.heroSubtitle}</p>
+          <p className="text-cyan-200 text-base mt-3 font-medium">{t.heroSub}</p>
           <p className="text-gray-300 text-sm mt-3 max-w-lg leading-relaxed">
-            {t.heroDesc}
+            {t.heroSub}
           </p>
           <div className="flex gap-3 mt-6">
             <Link href="/swap" className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-medium rounded-lg text-sm transition shadow-lg shadow-cyan-500/30">
-              {t.startSwap}
+              {t.swap}
             </Link>
             <Link href="/tokens" className="px-5 py-2.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white rounded-lg text-sm transition">
-              {t.exploreTokens}
+              {t.tokens}
             </Link>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Home() {
       {/* Status cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-          <p className="text-xs text-gray-400 uppercase tracking-wider">{t.wallet}</p>
+          <p className="text-xs text-gray-400 uppercase tracking-wider">{t.statusWallet}</p>
           <p className="text-xl font-semibold text-white mt-2">
             {isConnected ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : t.notConnected}
           </p>
@@ -76,7 +76,7 @@ export default function Home() {
         </div>
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-gray-400 uppercase tracking-wider">{t.balance}</p>
+            <p className="text-xs text-gray-400 uppercase tracking-wider">{t.nativeBalance}</p>
             {isConnected && (
               <button onClick={() => setHideBalance(!hideBalance)} className="text-xs text-cyan-400 hover:text-cyan-300">
                 {hideBalance ? 'Show' : 'Hide'}
@@ -87,7 +87,7 @@ export default function Home() {
           <p className="text-xs text-gray-500 mt-1">Native zkLTC</p>
         </div>
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
-          <p className="text-xs text-gray-400 uppercase tracking-wider">{t.network}</p>
+          <p className="text-xs text-gray-400 uppercase tracking-wider">{t.statusNetwork}</p>
           <p className="text-xl font-semibold text-white mt-2">{onLitVM ? 'LitVM LiteForge' : '—'}</p>
           <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'Testnet • 4441' : 'Switch to LitVM'}</p>
         </div>
@@ -96,16 +96,16 @@ export default function Home() {
       {/* Quick actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Link href="/swap" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
-          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.quickSwap}</p>
-          <p className="text-sm text-gray-300 mt-2">{t.quickSwapDesc}</p>
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.swap}</p>
+          <p className="text-sm text-gray-300 mt-2">{t.swapDesc}</p>
         </Link>
         <Link href="/tokens" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
-          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.tokenIntel}</p>
-          <p className="text-sm text-gray-300 mt-2">{t.tokenIntelDesc}</p>
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.tokenTitle}</p>
+          <p className="text-sm text-gray-300 mt-2">{t.tokenDesc}</p>
         </Link>
         <Link href="/assistant" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
-          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.aiAssist}</p>
-          <p className="text-sm text-gray-300 mt-2">{t.aiAssistDesc}</p>
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">{t.assistant}</p>
+          <p className="text-sm text-gray-300 mt-2">{t.aiDesc}</p>
         </Link>
       </div>
 

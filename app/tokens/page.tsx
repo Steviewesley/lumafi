@@ -59,7 +59,7 @@ export default function TokensPage() {
       tokenSymbol: token.symbol,
       tokenName: token.name,
       tokenAddress: token.address,
-      token{t.decimals} String(token.decimals),
+      tokenDecimals: String(token.decimals),
       tokenIsNative: String(token.isNative),
       chainId: String(litvm.id),
     })
