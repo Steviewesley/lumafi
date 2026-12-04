@@ -2,6 +2,7 @@
 
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { useLanguage } from '@/lib/language'
 
 type Message = { role: 'user' | 'assistant'; content: string }
 
@@ -14,6 +15,7 @@ const SUGGESTIONS = [
 ]
 
 function AssistantContent() {
+  const { t } = useLanguage()
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -89,14 +91,14 @@ function AssistantContent() {
   return (
     <div className="flex flex-col h-[calc(100vh-8rem)] max-w-3xl mx-auto">
       <div>
-        <h2 className="text-3xl font-semibold">AI Assistant</h2>
-        <p className="text-gray-400 mt-1 text-sm">Grounded in LitVM and your current data</p>
+        <h2 className="text-3xl font-semibold">{t.aiTitle}</h2>
+        <p className="text-gray-400 mt-1 text-sm">{t.aiSubtitle}</p>
       </div>
 
       <div className="flex-1 overflow-y-auto mt-4 space-y-4 pr-2">
         {messages.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-400 text-sm">Ask about tokens, quotes, or DeFi concepts on LitVM.</p>
+            <p className="text-gray-400 text-sm">{t.aiEmpty}</p>
             <div className="flex flex-wrap justify-center gap-2 mt-4">
               {SUGGESTIONS.map((s) => (
                 <button
@@ -125,7 +127,7 @@ function AssistantContent() {
           </div>
         ))}
 
-        {loading && <div className="text-cyan-400 text-sm">Thinking...</div>}
+        {loading && <div className="text-cyan-400 text-sm">{t.aiThinking}</div>}
         {error && <div className="text-red-400 text-sm">{error}</div>}
       </div>
 
@@ -139,7 +141,7 @@ function AssistantContent() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about a quote, token, or DeFi concept..."
+          placeholder={t.aiPlaceholder}
           className="flex-1 bg-[#0F1629] border border-cyan-500/30 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400"
           disabled={loading}
         />
