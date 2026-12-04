@@ -24,12 +24,13 @@ export default function Sidebar() {
         <Image
           src="/lumafi-logo.png"
           alt="LumaFi"
-          width={200}
-          height={60}
-          className="h-14 w-auto"
+          width={280}
+          height={80}
+          className="h-20 w-auto"
           priority
+          quality={100}
         />
-        <p className="text-xs text-gray-400 mt-2">LitVM DeFi Companion</p>
+        <p className="text-xs text-gray-400 mt-3">LitVM DeFi Companion</p>
       </div>
       <nav className="space-y-2">
         {nav.map((item) => (
