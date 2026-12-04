@@ -149,6 +149,12 @@ export default function Home() {
             <p className="text-cyan-400 font-medium mb-1">Testnet only</p>
             <p className="text-gray-400 leading-relaxed">LumaFi currently runs on LitVM LiteForge testnet. Use test zkLTC only. Do not send real funds.</p>
           </div>
+          <div>
+            <p className="text-cyan-400 font-medium mb-1">Get test zkLTC</p>
+            <p className="text-gray-400 leading-relaxed">
+              Official faucet: <a href="https://faucet.testnet.liteforge.zeeve.net/" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">faucet.testnet.liteforge.zeeve.net</a>
+            </p>
+          </div>
         </div>
         <div className="mt-6 pt-5 border-t border-white/10">
           <p className="text-sm text-gray-300 mb-3">Other projects on LitVM</p>
