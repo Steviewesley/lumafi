@@ -15,7 +15,7 @@ const nav = [
 
 export default function Sidebar() {
   const pathname = usePathname()
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   return (
     <aside className="w-64 bg-[#0F1629] border-r border-cyan-500/20 p-6 hidden md:block">
@@ -34,7 +34,7 @@ export default function Sidebar() {
                 : 'text-gray-300 hover:bg-white/5'
             }`}
           >
-            {t[item.key]}
+            {t[item.key]}{/* lang: {lang} */}
           </Link>
         ))}
       </nav>
