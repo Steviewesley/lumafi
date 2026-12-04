@@ -33,74 +33,97 @@ export default function Home() {
 
   return (
     <div className="space-y-6">
-      {/* Hero */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#0A0E1A] border border-cyan-500/20 p-8">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3" />
-        <div className="relative">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            <span className="text-xs text-cyan-400 font-medium">LitVM LiteForge</span>
+      {/* Hero with atmospheric background */}
+      <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 p-8 md:p-10 min-h-[280px] flex items-end"
+           style={{
+             backgroundImage: `linear-gradient(to bottom, rgba(10,14,26,0.3), rgba(10,14,26,0.85)), url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1600&q=80')`,
+             backgroundSize: 'cover',
+             backgroundPosition: 'center',
+           }}>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 backdrop-blur border border-cyan-500/30 mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-xs text-cyan-300 font-medium">LitVM LiteForge • Chain ID 4441</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight">
-            DeFi, made<br />clearer.
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white drop-shadow-lg">
+            DeFi, made clearer.
           </h1>
-          <p className="text-gray-400 text-sm mt-4 max-w-md leading-relaxed">
+          <p className="text-cyan-200 text-base mt-3 font-medium">Your Intelligent DeFi Companion on LitVM</p>
+          <p className="text-gray-300 text-sm mt-3 max-w-lg leading-relaxed">
             Live token data, swap quotes, and AI explanations grounded in actual blockchain information.
           </p>
           <div className="flex gap-3 mt-6">
-            <Link href="/swap" className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-medium rounded-lg text-sm transition shadow-lg shadow-cyan-500/20">
+            <Link href="/swap" className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-black font-medium rounded-lg text-sm transition shadow-lg shadow-cyan-500/30">
               Start Swap
             </Link>
-            <Link href="/tokens" className="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-lg text-sm transition">
-              View Tokens
+            <Link href="/tokens" className="px-5 py-2.5 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white rounded-lg text-sm transition">
+              Explore Tokens
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Status */}
+      {/* Status cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#0F1629]/80 backdrop-blur border border-white/5 rounded-xl p-5">
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest">Wallet</p>
-          <p className="text-lg font-medium text-white mt-2">
+        <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+          <p className="text-xs text-gray-400 uppercase tracking-wider">Wallet</p>
+          <p className="text-xl font-semibold text-white mt-2">
             {isConnected ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : 'Not connected'}
           </p>
-          <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'LitVM' : isConnected ? 'Wrong network' : '—'}</p>
+          <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'Connected to LitVM' : isConnected ? 'Wrong network' : 'Connect to continue'}</p>
         </div>
-        <div className="bg-[#0F1629]/80 backdrop-blur border border-white/5 rounded-xl p-5">
+        <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-[10px] text-gray-500 uppercase tracking-widest">Balance</p>
+            <p className="text-xs text-gray-400 uppercase tracking-wider">Balance</p>
             {isConnected && (
-              <button onClick={() => setHideBalance(!hideBalance)} className="text-[10px] text-cyan-400 hover:text-cyan-300 uppercase tracking-wider">
+              <button onClick={() => setHideBalance(!hideBalance)} className="text-xs text-cyan-400 hover:text-cyan-300">
                 {hideBalance ? 'Show' : 'Hide'}
               </button>
             )}
           </div>
-          <p className="text-lg font-medium text-white mt-2">{balanceText}</p>
-          <p className="text-xs text-gray-500 mt-1">zkLTC</p>
+          <p className="text-xl font-semibold text-white mt-2">{balanceText}</p>
+          <p className="text-xs text-gray-500 mt-1">Native zkLTC</p>
         </div>
-        <div className="bg-[#0F1629]/80 backdrop-blur border border-white/5 rounded-xl p-5">
-          <p className="text-[10px] text-gray-500 uppercase tracking-widest">Network</p>
-          <p className="text-lg font-medium text-white mt-2">{onLitVM ? 'LiteForge' : '—'}</p>
-          <p className="text-xs text-gray-500 mt-1">{onLitVM ? '4441' : 'Switch required'}</p>
+        <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+          <p className="text-xs text-gray-400 uppercase tracking-wider">Network</p>
+          <p className="text-xl font-semibold text-white mt-2">{onLitVM ? 'LitVM LiteForge' : '—'}</p>
+          <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'Testnet • 4441' : 'Switch to LitVM'}</p>
         </div>
       </div>
 
-      {/* Actions */}
+      {/* Quick actions */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Link href="/swap" className="group bg-[#0F1629]/60 hover:bg-[#0F1629] border border-white/5 hover:border-cyan-500/30 rounded-xl p-5 transition">
-          <p className="text-sm font-medium text-white group-hover:text-cyan-400 transition">Swap</p>
-          <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">Live quote and transaction review.</p>
+        <Link href="/swap" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">Swap</p>
+          <p className="text-sm text-gray-300 mt-2">Get a live quote and review the transaction before signing.</p>
         </Link>
-        <Link href="/tokens" className="group bg-[#0F1629]/60 hover:bg-[#0F1629] border border-white/5 hover:border-cyan-500/30 rounded-xl p-5 transition">
-          <p className="text-sm font-medium text-white group-hover:text-cyan-400 transition">Tokens</p>
-          <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">Live list and AI explanations.</p>
+        <Link href="/tokens" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">Token Intelligence</p>
+          <p className="text-sm text-gray-300 mt-2">Browse live tokens and ask the AI about any of them.</p>
         </Link>
-        <Link href="/assistant" className="group bg-[#0F1629]/60 hover:bg-[#0F1629] border border-white/5 hover:border-cyan-500/30 rounded-xl p-5 transition">
-          <p className="text-sm font-medium text-white group-hover:text-cyan-400 transition">Assistant</p>
-          <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">Explain quotes and transactions.</p>
+        <Link href="/assistant" className="bg-[#0F1629] border border-cyan-500/20 hover:border-cyan-500/50 rounded-xl p-5 transition group">
+          <p className="text-cyan-400 text-sm font-medium group-hover:text-cyan-300">AI Assistant</p>
+          <p className="text-sm text-gray-300 mt-2">Explain quotes, tokens, and transactions using real data.</p>
         </Link>
+      </div>
+
+      {/* Live data sources */}
+      <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
+        <p className="text-sm font-medium text-white mb-4">Live data sources</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <p className="text-cyan-400 text-xs uppercase tracking-wider mb-1">Token list</p>
+            <p className="text-gray-300">LitVMSwap partner API</p>
+          </div>
+          <div>
+            <p className="text-cyan-400 text-xs uppercase tracking-wider mb-1">Quotes</p>
+            <p className="text-gray-300">LitVMSwap quote endpoint</p>
+          </div>
+          <div>
+            <p className="text-cyan-400 text-xs uppercase tracking-wider mb-1">Balances</p>
+            <p className="text-gray-300">LitVM RPC (Chain ID 4441)</p>
+          </div>
+        </div>
       </div>
     </div>
   )
