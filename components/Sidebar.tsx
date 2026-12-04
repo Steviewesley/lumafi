@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLanguage } from '@/lib/language'
+import Image from 'next/image'
 
 const nav = [
   { key: 'overview' as const, href: '/' },
@@ -20,8 +21,15 @@ export default function Sidebar() {
   return (
     <aside className="w-64 bg-[#0F1629] border-r border-cyan-500/20 p-6 hidden md:block">
       <div className="mb-10">
-        <h1 className="text-2xl font-bold text-cyan-400">LumaFi</h1>
-        <p className="text-xs text-gray-400">LitVM DeFi Companion</p>
+        <Image
+          src="/lumafi-logo.png"
+          alt="LumaFi"
+          width={160}
+          height={40}
+          className="h-10 w-auto"
+          priority
+        />
+        <p className="text-xs text-gray-400 mt-2">LitVM DeFi Companion</p>
       </div>
       <nav className="space-y-2">
         {nav.map((item) => (
