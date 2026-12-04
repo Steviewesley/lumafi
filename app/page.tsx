@@ -150,16 +150,22 @@ export default function Home() {
             <p className="text-gray-400 leading-relaxed">LumaFi currently runs on LitVM LiteForge testnet. Use test zkLTC only. Do not send real funds.</p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-4 mt-6 pt-5 border-t border-white/10 text-sm">
-          <a href="https://litvm.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
-            litvm.com
-          </a>
-          <a href="https://explorer.testnet.liteforge.zeeve.net" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
-            LiteForge Explorer
-          </a>
-          <a href="https://www.litvmswap.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
-            LitVMSwap
-          </a>
+        <div className="mt-6 pt-5 border-t border-white/10">
+          <p className="text-sm text-gray-300 mb-3">Other projects on LitVM</p>
+          <div className="flex flex-wrap gap-4 text-sm">
+            <a href="https://lithiumlend.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
+              Lithium (lending)
+            </a>
+            <a href="https://litvm.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
+              litvm.com
+            </a>
+            <a href="https://www.litvmswap.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
+              LitVMSwap
+            </a>
+            <a href="https://explorer.testnet.liteforge.zeeve.net" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 underline">
+              LiteForge Explorer
+            </a>
+          </div>
         </div>
       </div>
     </div>
