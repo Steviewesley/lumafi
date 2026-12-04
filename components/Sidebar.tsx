@@ -24,9 +24,9 @@ export default function Sidebar() {
         <Image
           src="/lumafi-logo.png"
           alt="LumaFi"
-          width={160}
-          height={40}
-          className="h-10 w-auto"
+          width={200}
+          height={60}
+          className="h-14 w-auto"
           priority
         />
         <p className="text-xs text-gray-400 mt-2">LitVM DeFi Companion</p>
