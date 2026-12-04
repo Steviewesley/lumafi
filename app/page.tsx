@@ -11,7 +11,12 @@ export default function Home() {
   const { t } = useLanguage()
   const { address, isConnected, chainId } = useAccount()
   const [hideBalance, setHideBalance] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const [nativeBalance, setNativeBalance] = useState('0.0000')
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const onLitVM = isConnected && chainId === litvm.id
 
@@ -69,27 +74,27 @@ export default function Home() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
           <p className="text-xs text-gray-400 uppercase tracking-wider">{t.statusWallet}</p>
-          <p className="text-xl font-semibold text-white mt-2">
+          <p className="text-xl font-semibold text-white mt-2" suppressHydrationWarning>
             {isConnected ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : t.notConnected}
           </p>
-          <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'Connected to LitVM' : isConnected ? t.wrongNetwork : 'Connect to continue'}</p>
+          <p className="text-xs text-gray-500 mt-1" suppressHydrationWarning>{onLitVM ? 'Connected to LitVM' : isConnected ? t.wrongNetwork : 'Connect to continue'}</p>
         </div>
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
           <div className="flex items-center justify-between">
             <p className="text-xs text-gray-400 uppercase tracking-wider">{t.nativeBalance}</p>
-            {isConnected && (
-              <button onClick={() => setHideBalance(!hideBalance)} className="text-xs text-cyan-400 hover:text-cyan-300">
+            {mounted && isConnected && (
+              <button onClick={() => setHideBalance(!hideBalance)} className="text-xs text-cyan-400 hover:text-cyan-300" suppressHydrationWarning>
                 {hideBalance ? 'Show' : 'Hide'}
               </button>
             )}
           </div>
-          <p className="text-xl font-semibold text-white mt-2">{balanceText}</p>
-          <p className="text-xs text-gray-500 mt-1">Native zkLTC</p>
+          <p className="text-xl font-semibold text-white mt-2" suppressHydrationWarning>{balanceText}</p>
+          <p className="text-xs text-gray-500 mt-1" suppressHydrationWarning>Native zkLTC</p>
         </div>
         <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-5">
           <p className="text-xs text-gray-400 uppercase tracking-wider">{t.statusNetwork}</p>
-          <p className="text-xl font-semibold text-white mt-2">{onLitVM ? 'LitVM LiteForge' : '—'}</p>
-          <p className="text-xs text-gray-500 mt-1">{onLitVM ? 'Testnet • 4441' : 'Switch to LitVM'}</p>
+          <p className="text-xl font-semibold text-white mt-2" suppressHydrationWarning>{onLitVM ? 'LitVM LiteForge' : '—'}</p>
+          <p className="text-xs text-gray-500 mt-1" suppressHydrationWarning>{onLitVM ? 'Testnet • 4441' : 'Switch to LitVM'}</p>
         </div>
       </div>
 
