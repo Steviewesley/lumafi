@@ -24,9 +24,9 @@ export default function Sidebar() {
         <Image
           src="/lumafi-logo.png"
           alt="LumaFi"
-          width={280}
-          height={80}
-          className="h-20 w-auto"
+          width={208}
+          height={64}
+          className="w-full h-auto max-h-16"
           priority
           quality={100}
         />
