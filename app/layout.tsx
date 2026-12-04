@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="bg-[#0A0E1A] text-white min-h-screen">
+      <body className="text-white min-h-screen main-bg">
         <Providers>
           <div className="flex min-h-screen">
             <Sidebar />
             <div className="flex-1 flex flex-col">
               <Header />
               <main className="flex-1 p-6 overflow-auto">{children}</main>
-<Footer />
+              <Footer />
             </div>
           </div>
         </Providers>
