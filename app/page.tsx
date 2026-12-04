@@ -125,6 +125,32 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* LitVM Ecosystem */}
+      <div className="bg-[#0F1629] border border-cyan-500/20 rounded-xl p-6">
+        <p className="text-lg font-medium text-white mb-4">Built for the LitVM ecosystem</p>
+        <p className="text-sm text-gray-300 leading-relaxed mb-5">
+          LitVM is Litecoin’s Virtual Machine, designed to bring programmable smart contracts and DeFi to the Litecoin network. LumaFi is built specifically for LitVM users — not a generic multi-chain tool.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+          <div>
+            <p className="text-cyan-400 font-medium mb-1">Why LitVM</p>
+            <p className="text-gray-400 leading-relaxed">Litecoin’s security and network effects, combined with EVM compatibility. Chain ID 4441 on the LiteForge testnet.</p>
+          </div>
+          <div>
+            <p className="text-cyan-400 font-medium mb-1">What LumaFi adds</p>
+            <p className="text-gray-400 leading-relaxed">Clear explanations of tokens, quotes, and transactions before you sign. Grounded in live LitVMSwap data.</p>
+          </div>
+          <div>
+            <p className="text-cyan-400 font-medium mb-1">Native asset</p>
+            <p className="text-gray-400 leading-relaxed">zkLTC is the gas token on LitVM. All swaps and approvals use the LitVM network.</p>
+          </div>
+          <div>
+            <p className="text-cyan-400 font-medium mb-1">Testnet only</p>
+            <p className="text-gray-400 leading-relaxed">LumaFi currently runs on LitVM LiteForge testnet. Use test zkLTC only. Do not send real funds.</p>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
