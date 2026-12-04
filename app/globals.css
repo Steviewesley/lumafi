@@ -32,14 +32,10 @@ body {
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .animate-marquee { animation: marquee 30s linear infinite; }
 
-.main-bg {
-  background: radial-gradient(circle at 30% 40%, #7ee0e0 0%, #05b8d4 35%, #067a8a 70%, #0a3d5c 100%);
-  background-attachment: fixed;
-  min-height: 100vh;
-}
-body {
-  background: linear-gradient(160deg, #0a3d5c 0%, #067a8a 40%, #05b8d4 70%, #7ee0e0 100%) !important;
+body, .main-bg {
+  background: radial-gradient(circle at 40% 30%, #b8f0f0 0%, #5ee0e0 25%, #1aa8c7 55%, #0a5c7a 100%) !important;
   background-attachment: fixed !important;
+  min-height: 100vh;
 }
 
 main {
